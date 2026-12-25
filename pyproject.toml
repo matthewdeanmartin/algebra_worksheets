@@ -21,7 +21,7 @@ dependencies = ["jinja2>=3.1"]
 
 [project.urls]
 Repository = "https://github.com/matthewdeanmartin/algebra_worksheets"
-Documentation = "https://algebra_worksheets.readthedocs.io/en/latest/"
+Documentation = "https://algebra-worksheets.readthedocs.io/en/latest/"
 Changelog = "https://github.com/matthewdeanmartin/algebra_worksheets/blob/main/CHANGELOG.md"
 homepage = "https://github.com/matthewdeanmartin/algebra_worksheets"
 issues = "https://github.com/matthewdeanmartin/algebra_worksheets/issues/"
