@@ -20,6 +20,12 @@
 
 Generate printable algebra worksheets with answer keys.
 
+[Open the worksheet studio](https://matthewdeanmartin.github.io/algebra_worksheets/) to generate substitution problems in your browser.
+Choose a problem count, difficulty, and paper size, then select **Generate worksheet**.
+**Print / Save PDF** prints all pages of the selected worksheet or answer key.
+The seed printed on each page reproduces the problems in the studio with the same settings.
+The Python CLI has its own seed sequence and supports LaTeX export.
+
 ## Installation
 
 ```bash
@@ -35,7 +41,7 @@ pip install algebra_worksheets
 ## Usage
 
 ```bash
-algebra_worksheets --help
+algebra_worksheets generate --count 12 --seed 42 --emit source -o out/practice
 ```
 
 ## Contributing

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Algebra Worksheets · Substitution worksheet generator</title>
+  <meta name="description" content="Generate printable systems of equations for substitution practice. Customize your worksheet, preview the matching answer key, and print or save a PDF.">
+  <link rel="canonical" href="https://matthewdeanmartin.github.io/algebra_worksheets/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="studio.css">
+  <script type="module" src="studio.js"></script>
+</head>
+<body>
+  <a class="skip" href="#settings">Skip to worksheet settings</a>
+  <header class="mast"><div class="wrap mast-inner">
+    <div class="brand"><img src="mark.svg" alt="" width="34" height="34"> Algebra Worksheets</div>
+    <div class="tools"><a href="https://github.com/matthewdeanmartin/algebra_worksheets">GitHub ↗</a>
+      <button class="theme" id="theme" type="button" aria-label="Switch color theme" title="Switch color theme">◐</button></div>
+  </div></header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="studio-title">
+      <div><h1 id="studio-title">Worksheet studio<span>.</span></h1>
+        <p>Build printable systems of equations with a matching answer key.</p></div>
+      <div class="graph" aria-hidden="true"><i></i><b></b><span></span></div>
+    </section>
+    <noscript>Enable JavaScript to generate and preview worksheets.</noscript>
+    <div class="workspace">
+      <form id="settings" class="settings panel">
+        <h2>Worksheet settings</h2>
+        <label for="title">Worksheet title</label>
+        <input id="title" value="Systems of Equations" maxlength="72" required>
+        <label for="count">Number of problems</label>
+        <input id="count" type="number" min="1" max="100" value="12" required>
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty"><option value="starter">Introductory</option><option value="standard" selected>Standard</option><option value="challenge">Challenge</option></select>
+        <label for="paper">Paper size</label>
+        <select id="paper"><option value="letter">US Letter</option><option value="a4">A4</option></select>
+        <label for="seed">Seed <span class="optional">optional</span></label>
+        <input id="seed" aria-describedby="seed-help" maxlength="50" placeholder="Random each time" autocomplete="off">
+        <p id="seed-help" class="hint">Reuse a seed and settings to get the same problems.</p>
+        <button class="generate" type="submit"><span aria-hidden="true">↻</span> Generate worksheet</button>
+      </form>
+      <section class="preview" aria-labelledby="preview-title">
+        <div class="preview-heading"><h2 id="preview-title">Print preview</h2>
+          <button type="button" id="print">Print / Save PDF</button></div>
+        <div class="board">
+          <div class="bar"><div class="switch" role="group" aria-label="Document to preview and print">
+            <button id="worksheet" type="button" aria-pressed="true">Worksheet</button>
+            <button id="key" type="button" aria-pressed="false">Answer key</button>
+          </div><div class="paging" role="group" aria-label="Preview pages">
+            <button id="prev" type="button" aria-label="Previous page">‹</button><span id="position"></span><button id="next" type="button" aria-label="Next page">›</button>
+          </div></div>
+          <div id="sheets"></div>
+        </div>
+      </section>
+    </div>
+    <p id="status" role="status" class="sr"></p>
+  </main>
+  <template id="sheet-template">
+    <article class="sheet">
+      <header><div class="sheet-meta"><span class="topic">Algebra / Substitution</span><span class="page-number"></span></div>
+        <h3></h3><div class="student"><span>Name</span><span>Date</span></div>
+        <p class="instructions"></p></header>
+      <ol></ol>
+      <footer><span>Algebra Worksheets</span><span class="seed-record"></span></footer>
+    </article>
+  </template>
+</body>
+</html>

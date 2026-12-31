@@ -1,0 +1,41 @@
+---
+name: GitHub Pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - web/**
+      - tests/web-generator.test.mjs
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: node --test tests/web-generator.test.mjs
+      - uses: actions/upload-pages-artifact@v5.0.1
+        with:
+          path: web
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5.0.1
